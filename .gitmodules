@@ -1,0 +1,4 @@
+[submodule "state"]
+	path = state
+	url = ../pulumi-github-state.git
+	branch = main

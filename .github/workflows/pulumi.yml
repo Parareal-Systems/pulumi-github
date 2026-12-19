@@ -1,0 +1,100 @@
+# A pull request shows what would change, main changes it.
+#
+# The state is in the private submodule state/, so the jobs check it out with a token of the organization's GitHub App.
+# This repository's logs are public: run.sh prints only numbers here and keeps the whole output in the submodule.
+
+name: Pulumi
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: Parareal-Systems/.github/.github/workflows/node-site.yml@main
+    with:
+      commands: |
+        npm run typecheck
+        npm test
+
+  run:
+    needs: test
+    # Not before the App is set up, and not for forks and Dependabot: they get no secrets
+    if: >-
+      vars.PULUMI_APP_CLIENT_ID != '' && github.actor != 'dependabot[bot]' &&
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository ||
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # One at a time for the whole organization, and never stopped halfway
+    concurrency:
+      group: pulumi
+      cancel-in-progress: false
+    env:
+      COMMAND: ${{ github.event_name == 'pull_request' && 'preview' || 'up' }}
+    steps:
+      - name: Token for the state
+        id: state
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PULUMI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PULUMI_APP_PRIVATE_KEY }}
+          repositories: |
+            pulumi-github
+            pulumi-github-state
+          permission-contents: write
+
+      # A pull request's token can't change any setting
+      - name: Token to read the organization
+        id: read
+        if: env.COMMAND == 'preview'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PULUMI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PULUMI_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-administration: read
+          permission-contents: read
+          permission-pages: read
+
+      - name: Token to change the organization
+        id: write
+        if: env.COMMAND == 'up'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PULUMI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PULUMI_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-administration: write
+          permission-contents: write
+          permission-pages: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          token: ${{ steps.state.outputs.token }}
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Install Pulumi
+        uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
+        with:
+          pulumi-version: 3.281.0
+
+      - name: Run Pulumi
+        env:
+          GITHUB_TOKEN: ${{ steps.write.outputs.token || steps.read.outputs.token }}
+          PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
+        run: |
+          git -C state config user.name "github-actions[bot]"
+          git -C state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ./run.sh "$COMMAND"

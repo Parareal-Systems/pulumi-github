@@ -1,0 +1,11 @@
+name: pulumi-github
+description: The Parareal-Systems GitHub organization
+main: src/index.ts
+runtime:
+  name: nodejs
+  options:
+    typescript: false # Node runs the TypeScript files itself
+# Both are in the private submodule: the state, and the stack's settings
+backend:
+  url: file://./state
+stackConfigDir: state/config

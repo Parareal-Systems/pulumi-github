@@ -1,0 +1,27 @@
+# The organization's public repositories. Private ones are listed in the private submodule (state/repositories.yaml),
+# so that their names don't show up here.
+#
+# Not given: issues and projects on; wiki, discussions, pages and deleteBranchOnMerge off.
+repositories:
+  - name: .github
+    description: Shared pipelines, contribution rules and the organization's profile
+
+  - name: pulumi-github
+    description: This organization's repositories and their settings, as code
+
+  - name: Parley
+    homepage: http://parareal-systems.github.io/Parley/
+    pages: true
+
+  - name: game-asset-engine
+    description: "Concept art to rigged, animated game asset on your own machine. ComfyUI in Docker with 3D, rigging and animation node packs, plus the scripts, prompts and Claude Code skills to drive it."
+    homepage: http://parareal-systems.github.io/game-asset-engine/
+    pages: true
+
+  - name: smarty-home
+    description: "This helm chart is to manage a smart home"
+
+  - name: table-top-assistant
+    description: "A tabletop for a group of friends: maps, rules, dice, voiced NPCs, and a workshop to build campaigns"
+    homepage: http://parareal-systems.github.io/table-top-assistant/
+    pages: true
