@@ -8,7 +8,20 @@ name: Pulumi
 on:
   push:
     branches: [main]
+    # Everything but the README and the license. "state" is the submodule
+    paths: &paths
+      - ".github/workflows/pulumi.yml"
+      - ".gitmodules"
+      - "Pulumi.yaml"
+      - "package.json"
+      - "package-lock.json"
+      - "repositories.yaml"
+      - "run.sh"
+      - "src/**"
+      - "state"
+      - "tsconfig.json"
   pull_request:
+    paths: *paths
   workflow_dispatch:
 
 permissions:
