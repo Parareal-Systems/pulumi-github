@@ -9,7 +9,16 @@ The [Parareal-Systems](https://github.com/Parareal-Systems) organization as code
 
 A new entry makes a new repository. Taking an entry out stops the pipeline: repositories are protected, and are never deleted from here. To let one go, first run `./run.sh state unprotect <urn> --yes`; it is then archived, not deleted.
 
-**What is covered:** each repository's visibility, description, homepage, topics, features (issues, wiki, projects, discussions), branch clean-up, GitHub Pages and whether it is archived. Not covered: the organization's own settings, members, branch rules and secrets.
+**What is covered:** each repository's visibility, description, homepage, topics, features (issues, wiki, projects, discussions), branch clean-up, GitHub Pages and whether it is archived. Not covered: the organization's own settings, members, branch rules, secrets and packages.
+
+## Set by hand: packages
+
+GitHub has no API for the visibility of packages (container images and Helm charts), so Pulumi can't set it. An owner does, on the website:
+
+1. **Which kinds are allowed:** [organization settings, **Packages**](https://github.com/organizations/Parareal-Systems/settings/packages), **Package Creation**. Public, private and internal are all on.
+2. **Each new package** starts private. To let everyone pull it: the [package](https://github.com/orgs/Parareal-Systems/packages), **Package settings**, **Change visibility**, **Public**. GitHub doesn't let a public package become private again.
+
+A package of a private repository stays private.
 
 ## The private half
 
