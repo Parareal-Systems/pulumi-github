@@ -9,7 +9,7 @@ The [Parareal-Systems](https://github.com/Parareal-Systems) organization as code
 
 A new entry makes a new repository. Taking an entry out stops the pipeline: repositories are protected, and are never deleted from here. To let one go, first run `./run.sh state unprotect <urn> --yes`; it is then archived, not deleted.
 
-**What is covered:** each repository's visibility, description, homepage, topics, features (issues, wiki, projects, discussions), branch clean-up, GitHub Pages and whether it is archived. Not covered: the organization's own settings, members, branch rules, secrets and packages.
+**What is covered:** each repository's visibility, description, homepage, topics, features (issues, wiki, projects, discussions), branch clean-up, GitHub Pages with its domain, and whether it is archived. Not covered: the organization's own settings, members, branch rules, secrets and packages.
 
 ## Set by hand: packages
 
@@ -19,6 +19,20 @@ GitHub has no API for the visibility of packages (container images and Helm char
 2. **Each new package** starts private. To let everyone pull it: the [package](https://github.com/orgs/Parareal-Systems/packages), **Package settings**, **Change visibility**, **Public**. GitHub doesn't let a public package become private again.
 
 A package of a private repository stays private.
+
+## Give a site a domain
+
+The order matters: with the domain set before its DNS, the site can't be reached.
+
+1. **DNS first,** at Cloudflare, as "DNS only" (grey cloud), or GitHub may fail to make the certificate:
+   - `parareal.systems`: `A` records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153
+   - `www` or any other name under it: a `CNAME` to `parareal-systems.github.io`
+2. **Then the repository's entry:** `domain: parareal.systems`, beside `pages: true`. Change `homepage` too.
+3. **When GitHub has made the certificate,** which can take up to a day: `forceHttps: true`. Before that it fails.
+
+The domain of `parareal-systems.github.io` counts for every project's site: they move to `parareal.systems/<repository>/`, and the old addresses lead there. A project only needs a `domain` of its own for an address like `parley.parareal.systems`, and then has to be built for `/` instead of `/<repository>/`.
+
+What a page keeps in the browser stays with its old address. People with worlds in the table-top-assistant workshop have to download them before the move.
 
 ## The private half
 

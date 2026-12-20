@@ -22,7 +22,11 @@ export function createRepository(repo: ManagedRepo): github.Repository {
     { protect: true },
   );
   if (repo.pages) {
-    new github.RepositoryPages(repo.name, { repository: made.name, buildType: "workflow" }, { protect: true });
+    new github.RepositoryPages(repo.name, {
+      repository: made.name,
+      buildType: "workflow",
+      ...(repo.domain && { cname: repo.domain, httpsEnforced: repo.forceHttps ?? false }),
+    }, { protect: true });
   }
   return made;
 }

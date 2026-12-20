@@ -1,6 +1,8 @@
 # The organization's public repositories. Private ones are listed in the private submodule (state/repositories.yaml),
 # so that their names don't show up here.
 #
+# domain and forceHttps give a site an address of its own: see the README before setting them.
+#
 # Not given: issues and projects on; wiki, discussions, pages and deleteBranchOnMerge off.
 repositories:
   - name: .github
