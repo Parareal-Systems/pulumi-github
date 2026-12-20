@@ -59,6 +59,7 @@ test("repositories are protected, and archived rather than deleted", async () =>
   const { createRepository } = await import("./repository.ts");
   createRepository({ name: "a", visibility: "private", pages: true });
   createRepository({ name: "b", visibility: "public", pages: true, domain: "example.org", forceHttps: true });
+  createRepository({ name: "c", visibility: "public", pages: true, domain: "new.example.org" });
   await pulumi.runtime.disconnect();
   const find = (type: string, name: string) => made.find((m) => m.type.endsWith(type) && m.name === name)!;
   const repo = find(":Repository", "a"), pages = find(":RepositoryPages", "a"), own = find(":RepositoryPages", "b");
@@ -69,4 +70,5 @@ test("repositories are protected, and archived rather than deleted", async () =>
   assert.equal(pages.inputs.cname, undefined);
   assert.equal(own.inputs.cname, "example.org");
   assert.equal(own.inputs.httpsEnforced, true);
+  assert.equal(find(":RepositoryPages", "c").inputs.httpsEnforced, undefined);
 });
