@@ -31,7 +31,15 @@ The order matters: with the domain set before its DNS, the site can't be reached
 3. **Run that repository's site pipeline again.** Until then the new address can answer 404, and the old one leads there.
 4. **When GitHub has made the certificate,** which takes minutes to a day: `forceHttps: true`. Before that it fails.
 
-If a run fails halfway, look at the site's settings on GitHub: Pulumi can note a domain that GitHub refused, and then no longer sets it.
+**Check the site after every change to its entry.** Two faults of the GitHub provider (6.15.1) can leave it without its domain while the run is green:
+
+- When another Pages setting changes and `domain` doesn't, such as in step 4, GitHub removes the domain.
+- When a run fails on the domain, Pulumi notes it as set all the same, and doesn't try again.
+
+Both are put right by hand, with the values from the entry, and then step 3 again:
+
+    gh api -X PUT repos/Parareal-Systems/<repository>/pages -f cname=<domain> -f build_type=workflow
+    gh api -X PUT repos/Parareal-Systems/<repository>/pages -f cname=<domain> -f build_type=workflow -F https_enforced=true
 
 The domain of `parareal-systems.github.io` counts for every project's site: they move to `parareal.systems/<repository>/`, and the old addresses lead there. A project only needs a `domain` of its own for an address like `parley.parareal.systems`, and then has to be built for `/` instead of `/<repository>/`.
 
