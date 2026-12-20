@@ -25,7 +25,9 @@ export function createRepository(repo: ManagedRepo): github.Repository {
     new github.RepositoryPages(repo.name, {
       repository: made.name,
       buildType: "workflow",
-      ...(repo.domain && { cname: repo.domain, httpsEnforced: repo.forceHttps ?? false }),
+      cname: repo.domain,
+      // Left out unless given: until the domain has its certificate GitHub refuses this setting, even as false
+      httpsEnforced: repo.forceHttps,
     }, { protect: true });
   }
   return made;
