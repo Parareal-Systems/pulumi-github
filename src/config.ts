@@ -14,6 +14,10 @@ export interface Repo {
   deleteBranchOnMerge?: boolean;
   /** Published with GitHub Actions */
   pages?: boolean;
+  /** The site's own address, such as parareal.systems. Set its DNS records first */
+  domain?: string;
+  /** Sends http visitors of `domain` to https. Only works once GitHub has made the certificate */
+  forceHttps?: boolean;
   archived?: boolean;
 }
 
@@ -31,6 +35,8 @@ const KEYS: Record<keyof Repo, string> = {
   discussions: "boolean",
   deleteBranchOnMerge: "boolean",
   pages: "boolean",
+  domain: "string",
+  forceHttps: "boolean",
   archived: "boolean",
 };
 
@@ -44,6 +50,11 @@ export function parseRepos(text: string, visibility: Visibility, source: string)
       if (!(key in KEYS)) throw new Error(`${where}: unknown setting "${key}"`);
       if (typeof value !== KEYS[key as keyof Repo]) throw new Error(`${where}: "${key}" has the wrong type`);
     }
+    if (repo.domain !== undefined) {
+      if (!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(repo.domain)) throw new Error(`${where}: "domain" must be a plain name like parareal.systems, without https://`);
+      if (!repo.pages) throw new Error(`${where}: "domain" needs "pages: true"`);
+    }
+    if (repo.forceHttps && !repo.domain) throw new Error(`${where}: "forceHttps" needs a "domain"`);
     return { ...repo, visibility };
   });
 }
@@ -57,5 +68,8 @@ export function loadRepos(publicFile: string, privateFile: string): ManagedRepo[
   const names = repos.map((r) => r.name.toLowerCase());
   const twice = names.find((n, i) => names.indexOf(n) !== i);
   if (twice) throw new Error(`${twice} is listed twice`);
+  const domains = repos.flatMap((r) => r.domain ?? []);
+  const shared = domains.find((d, i) => domains.indexOf(d) !== i);
+  if (shared) throw new Error(`${shared} is the domain of two repositories`);
   return repos;
 }
