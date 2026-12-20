@@ -28,7 +28,10 @@ The order matters: with the domain set before its DNS, the site can't be reached
    - `parareal.systems`: `A` records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153
    - `www` or any other name under it: a `CNAME` to `parareal-systems.github.io`
 2. **Then the repository's entry:** `domain: parareal.systems`, beside `pages: true`. Change `homepage` too.
-3. **When GitHub has made the certificate,** which can take up to a day: `forceHttps: true`. Before that it fails.
+3. **Run that repository's site pipeline again.** Until then the new address can answer 404, and the old one leads there.
+4. **When GitHub has made the certificate,** which takes minutes to a day: `forceHttps: true`. Before that it fails.
+
+If a run fails halfway, look at the site's settings on GitHub: Pulumi can note a domain that GitHub refused, and then no longer sets it.
 
 The domain of `parareal-systems.github.io` counts for every project's site: they move to `parareal.systems/<repository>/`, and the old addresses lead there. A project only needs a `domain` of its own for an address like `parley.parareal.systems`, and then has to be built for `/` instead of `/<repository>/`.
 
