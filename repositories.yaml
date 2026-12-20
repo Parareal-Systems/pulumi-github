@@ -6,6 +6,11 @@ repositories:
   - name: .github
     description: Shared pipelines, contribution rules and the organization's profile
 
+  - name: parareal-systems.github.io
+    description: The organization's website
+    homepage: https://parareal-systems.github.io/
+    pages: true
+
   - name: pulumi-github
     description: This organization's repositories and their settings, as code
 
