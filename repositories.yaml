@@ -12,6 +12,7 @@ repositories:
     description: The organization's website
     homepage: https://parareal-systems.github.io/
     pages: true
+    domain: parareal.systems
 
   - name: pulumi-github
     description: This organization's repositories and their settings, as code
