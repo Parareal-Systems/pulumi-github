@@ -10,20 +10,21 @@ repositories:
 
   - name: parareal-systems.github.io
     description: The organization's website
-    homepage: https://parareal-systems.github.io/
+    homepage: https://parareal.systems/
     pages: true
     domain: parareal.systems
+    forceHttps: true
 
   - name: pulumi-github
     description: This organization's repositories and their settings, as code
 
   - name: Parley
-    homepage: http://parareal-systems.github.io/Parley/
+    homepage: https://parareal.systems/Parley/
     pages: true
 
   - name: game-asset-engine
     description: "Concept art to rigged, animated game asset on your own machine. ComfyUI in Docker with 3D, rigging and animation node packs, plus the scripts, prompts and Claude Code skills to drive it."
-    homepage: http://parareal-systems.github.io/game-asset-engine/
+    homepage: https://parareal.systems/game-asset-engine/
     pages: true
 
   - name: smarty-home
@@ -31,5 +32,5 @@ repositories:
 
   - name: table-top-assistant
     description: "A tabletop for a group of friends: maps, rules, dice, voiced NPCs, and a workshop to build campaigns"
-    homepage: http://parareal-systems.github.io/table-top-assistant/
+    homepage: https://parareal.systems/table-top-assistant/
     pages: true
