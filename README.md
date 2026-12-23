@@ -9,7 +9,7 @@ The [Parareal-Systems](https://github.com/Parareal-Systems) organization as code
 
 A new entry makes a new repository. Taking an entry out stops the pipeline: repositories are protected, and are never deleted from here. To let one go, first run `./run.sh state unprotect <urn> --yes`; it is then archived, not deleted.
 
-**What is covered:** each repository's visibility, description, homepage, topics, features (issues, wiki, projects, discussions), branch clean-up, GitHub Pages with its domain, and whether it is archived. Not covered: the organization's own settings, members, branch rules, secrets and packages.
+**What is covered:** each repository's visibility, description, homepage, topics, features (issues, wiki, projects, discussions), branch clean-up, GitHub Pages with its domain, and whether it is archived. Public ones always get private vulnerability reporting, the button **Report a vulnerability**. Not covered: the organization's own settings, members, branch rules, secrets and packages.
 
 ## Set by hand: packages
 
