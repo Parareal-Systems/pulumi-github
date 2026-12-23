@@ -1,5 +1,6 @@
 import * as github from "@pulumi/github";
 import type { ManagedRepo } from "./config.ts";
+import { PrivateReporting } from "./reporting.ts";
 
 export function createRepository(repo: ManagedRepo): github.Repository {
   const made = new github.Repository(
@@ -29,6 +30,10 @@ export function createRepository(repo: ManagedRepo): github.Repository {
       // Left out unless given: until the domain has its certificate GitHub refuses this setting, even as false
       httpsEnforced: repo.forceHttps,
     }, { protect: true });
+  }
+  // GitHub only has it for public repositories, and an archived one can't be changed
+  if (repo.visibility === "public" && !repo.archived) {
+    new PrivateReporting(repo.name, { owner: made.fullName.apply((name) => name.split("/")[0]), repository: made.name });
   }
   return made;
 }

@@ -52,7 +52,7 @@ test("repositories are protected, and archived rather than deleted", async () =>
   await pulumi.runtime.setMocks({
     newResource: (args) => {
       made.push(args);
-      return { id: args.name, state: args.inputs };
+      return { id: args.name, state: { fullName: `org/${args.name}`, ...args.inputs } };
     },
     call: (args) => args.inputs,
   });
@@ -60,6 +60,7 @@ test("repositories are protected, and archived rather than deleted", async () =>
   createRepository({ name: "a", visibility: "private", pages: true });
   createRepository({ name: "b", visibility: "public", pages: true, domain: "example.org", forceHttps: true });
   createRepository({ name: "c", visibility: "public", pages: true, domain: "new.example.org" });
+  createRepository({ name: "d", visibility: "public", archived: true });
   await pulumi.runtime.disconnect();
   const find = (type: string, name: string) => made.find((m) => m.type.endsWith(type) && m.name === name)!;
   const repo = find(":Repository", "a"), pages = find(":RepositoryPages", "a"), own = find(":RepositoryPages", "b");
@@ -71,4 +72,6 @@ test("repositories are protected, and archived rather than deleted", async () =>
   assert.equal(own.inputs.cname, "example.org");
   assert.equal(own.inputs.httpsEnforced, true);
   assert.equal(find(":RepositoryPages", "c").inputs.httpsEnforced, undefined);
+  const reporting = made.filter((m) => m.type.endsWith(":dynamic:Resource"));
+  assert.deepEqual(reporting.map((m) => [m.inputs.owner, m.inputs.repository]), [["org", "b"], ["org", "c"]]);
 });
