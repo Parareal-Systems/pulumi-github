@@ -3,7 +3,7 @@
 #
 # domain and forceHttps give a site an address of its own: see the README before setting them.
 #
-# Not given: issues and projects on; wiki, discussions, pages and deleteBranchOnMerge off.
+# Not given: issues and projects on; wiki, discussions, pages, template and deleteBranchOnMerge off.
 repositories:
   - name: .github
     description: Shared pipelines, contribution rules and the organization's profile

@@ -60,12 +60,14 @@ test("repositories are protected, and archived rather than deleted", async () =>
   createRepository({ name: "a", visibility: "private", pages: true });
   createRepository({ name: "b", visibility: "public", pages: true, domain: "example.org", forceHttps: true });
   createRepository({ name: "c", visibility: "public", pages: true, domain: "new.example.org" });
-  createRepository({ name: "d", visibility: "public", archived: true });
+  createRepository({ name: "d", visibility: "public", archived: true, template: true });
   await pulumi.runtime.disconnect();
   const find = (type: string, name: string) => made.find((m) => m.type.endsWith(type) && m.name === name)!;
   const repo = find(":Repository", "a"), pages = find(":RepositoryPages", "a"), own = find(":RepositoryPages", "b");
   assert.equal(repo.inputs.visibility, "private");
   assert.equal(repo.inputs.archiveOnDestroy, true);
+  assert.equal(repo.inputs.isTemplate, undefined);
+  assert.equal(find(":Repository", "d").inputs.isTemplate, true);
   assert.equal(pages.inputs.repository, "a");
   assert.equal(pages.inputs.buildType, "workflow");
   assert.equal(pages.inputs.cname, undefined);

@@ -18,6 +18,8 @@ export interface Repo {
   domain?: string;
   /** Sends http visitors of `domain` to https. Only works once GitHub has made the certificate */
   forceHttps?: boolean;
+  /** Others can start a repository of their own from it: the button "Use this template" */
+  template?: boolean;
   archived?: boolean;
 }
 
@@ -37,6 +39,7 @@ const KEYS: Record<keyof Repo, string> = {
   pages: "boolean",
   domain: "string",
   forceHttps: "boolean",
+  template: "boolean",
   archived: "boolean",
 };
 

@@ -16,6 +16,7 @@ export function createRepository(repo: ManagedRepo): github.Repository {
       hasProjects: repo.projects ?? true,
       hasDiscussions: repo.discussions ?? false,
       deleteBranchOnMerge: repo.deleteBranchOnMerge ?? false,
+      isTemplate: repo.template,
       archived: repo.archived ?? false,
       // Should a repository ever be let go in spite of `protect`, archive it instead of deleting it
       archiveOnDestroy: true,
