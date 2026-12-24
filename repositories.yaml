@@ -34,3 +34,9 @@ repositories:
     description: "A tabletop for a group of friends: maps, rules, dice, voiced NPCs, and a workshop to build campaigns"
     homepage: https://parareal.systems/table-top-assistant/
     pages: true
+
+  - name: Layfigure
+    description: Load, shape, dress, pose, animate and lip-sync DAZ characters in Blender
+
+  - name: LayfigureTutorials
+    description: Step-by-step Layfigure and Blender modelling tutorials, inside Blender
