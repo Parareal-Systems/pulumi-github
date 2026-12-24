@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@pulumi/github": "6.15.1",
-    "@pulumi/pulumi": "3.281.0",
+    "@pulumi/pulumi": "3.282.0",
     "yaml": "2.9.1"
   },
   "devDependencies": {
