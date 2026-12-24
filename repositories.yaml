@@ -40,3 +40,7 @@ repositories:
 
   - name: LayfigureTutorials
     description: Step-by-step Layfigure and Blender modelling tutorials, inside Blender
+
+  - name: and-so-they-did-mod
+    description: "Template for mods for the game And So They Did: a small mod that works, with checks and releases"
+    template: true
