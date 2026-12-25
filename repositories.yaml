@@ -46,4 +46,9 @@ repositories:
 
   - name: and-so-they-did-mod
     description: "Template for mods for the game And So They Did: a small mod that works, with checks and releases"
+    topics: [and-so-they-did-mod]
     template: true
+
+  - name: LayfigureASTDMod
+    description: "Layfigure People, a mod for And So They Did: tools that make bodies, faces and portraits from figures on your own computer"
+    topics: [and-so-they-did-mod]
