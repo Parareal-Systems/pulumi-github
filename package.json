@@ -8,8 +8,8 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@pulumi/github": "6.15.1",
-    "@pulumi/pulumi": "3.282.0",
+    "@pulumi/github": "6.15.2",
+    "@pulumi/pulumi": "3.283.0",
     "yaml": "2.9.1"
   },
   "devDependencies": {
