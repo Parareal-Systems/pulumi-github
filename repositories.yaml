@@ -52,3 +52,7 @@ repositories:
   - name: LayfigureASTDMod
     description: "Layfigure People, a mod for And So They Did: tools that make bodies, faces and portraits from figures on your own computer"
     topics: [and-so-they-did-mod]
+
+  - name: NeighborhoodASTDMod
+    description: "Neighborhood, a tool for And So They Did: a web page that makes the plan of a town from a real place in OpenStreetMap"
+    topics: [and-so-they-did-mod]
